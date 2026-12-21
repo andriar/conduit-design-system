@@ -1,0 +1,43 @@
+<!-- @dsCard group="Controls" height=340 subtitle="slider: dots, snaps in whole steps" -->
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"><style>
+:root{--g:var(--ground,#000);--i:var(--ink,#fff);--d:var(--dim,#8c8c8c)}
+body{margin:0;padding:20px;background:var(--g);color:var(--i);font-family:"Space Mono",ui-monospace,monospace;font-size:13px}
+.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
+.tint{background:color-mix(in srgb,var(--i) 10%,transparent)}
+
+.row{display:flex;align-items:center;gap:12px;height:36px}.nm{width:92px;color:var(--d)}.val{width:40px;text-align:right}
+.sl{position:relative;flex:1;height:28px;cursor:pointer;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+.sl .dot{position:absolute;top:50%;border-radius:50%;transform:translate(-50%,-50%);background:var(--i)}
+.sl .off{opacity:.22}.sl .zero{opacity:.5}
+.sl .th{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--i);transform:translate(-50%,-50%);transition:width 90ms,height 90ms}
+.sl:hover .th{width:18px;height:18px}.sl.drag .th{width:20px;height:20px}
+.sl:focus-visible .th{outline:2px solid var(--i);outline-offset:2px}
+.sl[aria-disabled=true]{opacity:.45;pointer-events:none}
+.st{display:flex;gap:22px;margin-top:16px;align-items:flex-end}.st .sl{width:96px;flex:none}
+.col{display:flex;flex-direction:column;gap:6px;align-items:center}
+</style></head><body>
+<div id="a" class="row"><span class="nm">Ambient</span><div class="sl" data-min="0" data-max="20" data-v="12"></div><span class="val"></span></div>
+<div id="b" class="row"><span class="nm">Bass</span><div class="sl" data-min="-10" data-max="10" data-v="3" data-bi="1"></div><span class="val"></span></div>
+<div id="c" class="row"><span class="nm">Treble</span><div class="sl" data-min="-10" data-max="10" data-v="-4" data-bi="1"></div><span class="val"></span></div>
+<div class="l" style="margin-top:14px" id="msg">Drag, or use ← → · PgUp PgDn · Home End</div>
+<div class="st"><div class="col"><div class="sl" data-min="0" data-max="8" data-v="4" id="s1"></div><span class="l">Default</span></div><div class="col"><div class="sl" data-min="0" data-max="8" data-v="4" id="s2"></div><span class="l">Hover</span></div><div class="col"><div class="sl drag" data-min="0" data-max="8" data-v="4" id="s3"></div><span class="l">Pressed</span></div><div class="col"><div class="sl" data-min="0" data-max="8" data-v="4" id="s4"></div><span class="l">Focus</span></div><div class="col"><div class="sl" aria-disabled="true" data-min="0" data-max="8" data-v="4" id="s5"></div><span class="l">Disabled</span></div></div>
+<script>
+function mk(el,live){var min=+el.dataset.min,max=+el.dataset.max,bi=el.dataset.bi==='1',n=max-min,v=+el.dataset.v,W=0,P=12;
+ el.setAttribute('role','slider');el.tabIndex=0;el.setAttribute('aria-valuemin',min);el.setAttribute('aria-valuemax',max);
+ var dots=[];for(var k=0;k<=n;k++){var d=document.createElement('i');d.className='dot';el.appendChild(d);dots.push(d)}
+ var th=document.createElement('i');th.className='th';el.appendChild(th);
+ function layout(){W=el.clientWidth;var pad=8,step=(W-2*pad)/n;dots.forEach(function(d,k){var s=k+min,lit=bi?(v>=0?(s>=0&&s<=v):(s<=0&&s>=v)):s<=v;var big=bi&&s===0;d.style.left=(pad+k*step)+'px';var r=lit?3.5:2;if(big)r=3.5;d.style.width=d.style.height=(2*r)+'px';d.className='dot'+(lit?'':(big?' zero':' off'))});th.style.left=(pad+(v-min)*step)+'px';el.setAttribute('aria-valuenow',v);if(live)live(v,false)}
+ function set(x,commit){x=Math.max(min,Math.min(max,Math.round(x)));if(x!==v){v=x;layout()}if(commit&&live)live(v,true)}
+ function fromX(e){var r=el.getBoundingClientRect(),pad=8,step=(r.width-2*pad)/n;return min+(e.clientX-r.left-pad)/step}
+ el.addEventListener('pointerdown',function(e){if(el.getAttribute('aria-disabled')==='true')return;el.setPointerCapture(e.pointerId);el.classList.add('drag');set(fromX(e),false)});
+ el.addEventListener('pointermove',function(e){if(el.classList.contains('drag'))set(fromX(e),false)});
+ el.addEventListener('pointerup',function(e){el.classList.remove('drag');set(fromX(e),true)});
+ el.addEventListener('keydown',function(e){var m={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];if(m){set(v+m,true);e.preventDefault()}else if(e.key==='Home'){set(min,true);e.preventDefault()}else if(e.key==='End'){set(max,true);e.preventDefault()}});
+ window.addEventListener('resize',layout);layout();return{set:set,layout:layout}}
+function fmt(v,bi){return bi?(v>0?'+':v<0?'−':'')+Math.abs(v):String(v)}
+[['a'],['b'],['c']].forEach(function(r){var row=document.getElementById(r[0]),el=row.querySelector('.sl'),out=row.querySelector('.val'),bi=el.dataset.bi==='1';
+ mk(el,function(v,commit){out.textContent=fmt(v,bi);out.style.fontWeight=(bi&&v===0)?400:700;out.style.color=(bi&&v===0)?'var(--d)':'var(--i)';if(commit)document.getElementById('msg').textContent='Sent '+row.querySelector('.nm').textContent+' '+fmt(v,bi)+' (one write, on release)'})});
+['s1','s2','s3','s4','s5'].forEach(function(id){mk(document.getElementById(id))});
+document.getElementById('s2').classList.add('hv');var st=document.createElement('style');st.textContent='#s2 .th{width:18px;height:18px}';document.head.appendChild(st);
+var f=document.createElement('style');f.textContent='#s4 .th{outline:2px solid var(--i);outline-offset:2px}';document.head.appendChild(f);
+</script></body></html>

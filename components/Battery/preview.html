@@ -1,0 +1,19 @@
+<!-- @dsCard group="Controls" height=250 subtitle="battery: dot numeral + ten-dot gauge" -->
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"><style>
+:root{--g:var(--ground,#000);--i:var(--ink,#fff);--d:var(--dim,#8c8c8c)}
+body{margin:0;padding:20px;background:var(--g);color:var(--i);font-family:"Space Mono",ui-monospace,monospace;font-size:13px}
+.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
+.g{display:flex;gap:30px;flex-wrap:wrap}.b{display:flex;flex-direction:column;gap:10px;min-width:150px}
+.n{height:49px}.bar{display:flex;gap:6px;align-items:center;height:14px}.bar i{display:block;border-radius:50%;background:var(--i);width:8px;height:8px}.bar i.off{opacity:.22;width:5px;height:5px}
+.bar i.ring{background:none;box-shadow:inset 0 0 0 1.5px var(--i);width:8px;height:8px}.bar i.blink{animation:b 1.4s steps(1) infinite}
+@keyframes b{0%{opacity:1}50%{opacity:.22}}
+@media (prefers-reduced-motion:reduce){.bar i.blink{animation:none}}
+.sub{height:16px}
+</style></head><body><div class="g" id="g"></div>
+<script>
+var NUM={'0':'01110,10001,10011,10101,11001,10001,01110','1':'00100,01100,00100,00100,00100,00100,01110','2':'01110,10001,00001,00110,01000,10000,11111','3':'11110,00001,00001,01110,00001,00001,11110','4':'00010,00110,01010,10010,11111,00010,00010','5':'11111,10000,11110,00001,00001,10001,01110','6':'00110,01000,10000,11110,10001,10001,01110','7':'11111,00001,00010,00100,01000,01000,01000','8':'01110,10001,10001,01110,10001,10001,01110','9':'01110,10001,10001,01111,00001,00010,01100','%':'11001,11010,00010,00100,01000,01011,10011','-':'00000,00000,00000,11111,00000,00000,00000'};
+function numeral(t){var P=7,gap=1,x0=0,out='',h=7*P;[].slice.call(t).forEach(function(ch){var g=(NUM[ch]||NUM['-']).split(',');g.forEach(function(r,y){r.split('').forEach(function(c,x){out+='<circle cx="'+(x0+x*P+P/2)+'" cy="'+(y*P+P/2)+'" r="'+(c==='1'?2.8:.6)+'" fill="currentColor"'+(c==='1'?'':' fill-opacity=".12"')+'/>'})});x0+=(5+gap)*P});return '<svg class="n" viewBox="0 0 '+x0+' '+h+'" width="'+x0+'" height="49">'+out+'</svg>'}
+function card(title,pct,mode,sub){var lit=Math.ceil(pct/10),bar='';for(var k=1;k<=10;k++){var c=k<=lit?'':'off';if(mode==='charging'&&k===lit+1)c='blink';if(mode==='low'&&k<=lit)c='ring';bar+='<i class="'+c+'"></i>'}
+ return '<div class="b"><span class="l">'+title+'</span>'+numeral(pct===null?'--':pct+'%')+'<div class="bar" role="img" aria-label="'+sub+'">'+(pct===null?'<i class="off"></i>'.repeat(10):bar)+'</div><span class="sub">'+sub+'</span></div>'}
+document.getElementById('g').innerHTML=card('Normal',84,'','84 %')+card('Charging',62,'charging','Charging · 62 %')+card('Low',14,'low','Low · 14 %')+card('Unknown',null,'','No reading');
+</script></body></html>

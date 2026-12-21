@@ -54,6 +54,7 @@ Drawn from a 5 × 7 dot font at the 8 px hero pitch (88 × 56 px for two digits)
 | Field | Single-line input, radius 12, `ink` tint 7 % (hover 10 %, focus 12 %) with a 1 px `ink` ring only while focused. |
 | Stat card | Radius 16, `ink` tint 6 %, no border. |
 | Range capsule | Pill track `ink` 6 %; the selected pill is `ink` 20 %. |
+| Bar icon | `ConduitBarIcon`: 6 x 6 dots at a 2 px pitch (12 px), one pattern per state, lit dots only, always the bar foreground. Replaces icon-font glyphs in the bar. |
 | Slider | A value on a line of dots, one dot per step. Unipolar or bipolar (zero dot larger). Snaps in whole steps, one write on release. |
 | Equalizer columns | 5 to 10 dot columns, −10 to +10, drawn from the zero row. The curve reads at a glance. |
 | Segmented | One of 2 to 4 options on a track; the selected pill slides in 140 ms. Range, mode and preset pickers. |

@@ -1,0 +1,21 @@
+<!-- @dsCard group="Controls" height=380 subtitle="bar icons: 6 x 6 dots, one pattern per state" -->
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"><style>
+:root{--g:var(--ground,#000);--i:var(--ink,#fff);--d:var(--dim,#8c8c8c)}
+body{margin:0;padding:20px;background:var(--g);color:var(--i);font-family:"Space Mono",ui-monospace,monospace;font-size:12px}
+.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
+.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}.c{display:flex;flex-direction:column;gap:10px;align-items:center}
+.bar{display:flex;align-items:center;gap:16px;height:26px;padding:0 14px;background:color-mix(in srgb,var(--i) 6%,transparent);border-radius:13px;width:max-content;margin-top:10px}
+svg{display:block}
+</style></head><body>
+<div class="l">12 px in the bar (and 8x for reading)</div>
+<div class="row" id="r"></div>
+<div class="l" style="margin-top:22px">In a bar</div>
+<div class="bar" id="b"></div>
+<script>
+var I={"shield-on": [".####.", "#....#", "#.##.#", "#.##.#", ".#..#.", "..##.."], "shield-off": [".####.", "#....#", "#....#", "#....#", ".#..#.", "..##.."], "tunnel": ["....#.", "######", "....#.", ".#....", "######", ".#...."], "headphones-on": [".####.", "#....#", "#....#", "##..##", "##..##", ".#..#."], "headphones-off": [".####.", "#....#", "#....#", "#....#", "#....#", ".#..#."], "dot": ["......", "..##..", ".####.", ".####.", "..##..", "......"]};
+function svg(p,px){var s='<svg width="'+(6*px)+'" height="'+(6*px)+'" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">';p.forEach(function(r,y){r.split('').forEach(function(c,x){if(c==='#')s+='<circle cx="'+(x*2+1)+'" cy="'+(y*2+1)+'" r="1"/>'})});return s+'</svg>'}
+var r=document.getElementById('r'),b=document.getElementById('b');
+Object.keys(I).forEach(function(k){r.insertAdjacentHTML('beforeend','<div class="c"><div>'+svg(I[k],8)+'</div><div>'+svg(I[k],2)+'</div><span class="l">'+k+'</span></div>')});
+['shield-on','tunnel','headphones-on'].forEach(function(k){b.insertAdjacentHTML('beforeend','<span>'+svg(I[k],2)+'</span>')});
+b.insertAdjacentHTML('beforeend','<span style="color:var(--d)">91%</span>');
+</script></body></html>

@@ -1,0 +1,24 @@
+<!-- @dsCard height=288 -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:var(--ground,#000)}svg{display:block;width:960px;height:288px}
+.off{fill:url(#po)}.on{fill:url(#pn)}.ink{fill:var(--ink,#fff)}.sig{fill:var(--signal,#ff3b30)}.dim{fill:var(--dim,#8c8c8c)}
+.name{font:700 96px/1 "Doto","Space Mono",monospace;fill:var(--ink,#fff)}.tag{font:400 13px "Space Mono",monospace;fill:var(--dim,#8c8c8c)}</style></head><body>
+<svg viewBox="0 0 960 288" role="img" aria-label="Conduit Dot">
+<!-- blocks: ink 168x120 (radius-md), dim 144x96, signal disc 96 (pill), 6 lit columns of the dot graph.
+ arrangement: staggered slab and satellites in the right half over a faint dot field.
+ pattern: precise, technical, mono, 6px grid -> a dot grid at the dot-pitch; the one red disc is the LED.
+ steps: 6/12/24 spacing, radius-md 12, radius-pill. -->
+<defs>
+<pattern id="po" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" style="fill:var(--dot-off,#2b2b2b)"/></pattern>
+<pattern id="pn" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" style="fill:var(--ink,#fff)"/></pattern>
+</defs>
+<rect class="off" x="486" y="30" width="444" height="228"/>
+<rect class="ink" x="504" y="42" width="168" height="120" rx="12"/>
+<rect class="dim" x="792" y="42" width="138" height="96" rx="12"/>
+<circle class="sig" cx="732" cy="186" r="48"/>
+<rect class="on" x="792" y="198" width="6" height="60"/><rect class="on" x="798" y="210" width="6" height="48"/><rect class="on" x="804" y="222" width="6" height="36"/><rect class="on" x="810" y="204" width="6" height="54"/><rect class="on" x="816" y="228" width="6" height="30"/><rect class="on" x="822" y="216" width="6" height="42"/>
+<text class="name" x="30" y="122">Conduit</text>
+<text class="name" x="30" y="213">Dot</text>
+<text class="tag" x="30" y="252">Everything is a dot.</text>
+</svg></body></html>

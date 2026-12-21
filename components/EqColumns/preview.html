@@ -1,0 +1,39 @@
+<!-- @dsCard group="Controls" height=470 subtitle="equalizer: one dot column per band" -->
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"><style>
+:root{--g:var(--ground,#000);--i:var(--ink,#fff);--d:var(--dim,#8c8c8c)}
+body{margin:0;padding:20px;background:var(--g);color:var(--i);font-family:"Space Mono",ui-monospace,monospace;font-size:13px}
+.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
+.seg{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--i) 6%,transparent)}
+.seg button{position:relative;z-index:1;appearance:none;border:0;background:none;color:var(--d);font:700 11px "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;height:30px;padding:0 16px;border-radius:999px;cursor:pointer;transition:color 90ms}
+.seg button:hover{color:var(--i)}.seg button[aria-checked=true]{color:var(--i)}
+.seg button:focus-visible{outline:2px solid var(--i);outline-offset:2px}
+.seg .pill{position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;background:color-mix(in srgb,var(--i) 20%,transparent);transition:transform 140ms cubic-bezier(.215,.61,.355,1),width 140ms cubic-bezier(.215,.61,.355,1)}
+
+.eq{display:flex;gap:0;margin-top:14px;user-select:none}.c{width:52px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.col{position:relative;width:52px;height:216px;cursor:ns-resize;touch-action:none;outline:none}
+.col i{position:absolute;left:50%;border-radius:50%;background:var(--i);transform:translate(-50%,-50%)}
+.col:focus-visible{outline:2px solid var(--i);outline-offset:2px;border-radius:8px}
+.v{font-weight:700;height:18px}.v.z{font-weight:400;color:var(--d)}
+</style></head><body>
+<div class="seg" role="radiogroup" aria-label="Preset" id="pr"><span class="pill"></span><button role="radio" aria-checked="false">Flat</button><button role="radio" aria-checked="false">Bass</button><button role="radio" aria-checked="false">Vocal</button><button role="radio" aria-checked="true">Custom</button></div>
+<div class="eq" id="eq"></div>
+<div class="l" id="msg" style="margin-top:12px">Drag a column, or focus it and use ↑ ↓. One write per drag.</div>
+<script>
+var F=['400','1k','2.5k','6.3k','16k'],P={Flat:[0,0,0,0,0],Bass:[7,4,0,-1,-2],Vocal:[-3,0,4,3,-1]},vals=[3,1,-2,4,0],R=10,PITCH=10,cols=[],tm=[];
+var eq=document.getElementById('eq');
+function draw(c,k){var v=vals[k];[].slice.call(c.el.querySelectorAll('i')).forEach(function(d){var s=+d.dataset.s,bi=true,lit=v>=0?(s>=0&&s<=v):(s<=0&&s>=v),zero=s===0;var r=lit?3.6:(zero?2.6:1.7);d.style.width=d.style.height=2*r+'px';d.style.opacity=lit?1:(zero?.6:.3)});
+ var t=c.v;t.textContent=(v>0?'+':v<0?'−':'')+Math.abs(v);t.className='v'+(v===0?' z':'');c.el.setAttribute('aria-valuenow',v)}
+F.forEach(function(f,k){var w=document.createElement('div');w.className='c';var el=document.createElement('div');el.className='col';el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-orientation','vertical');el.setAttribute('aria-valuemin',-R);el.setAttribute('aria-valuemax',R);el.setAttribute('aria-label',f+' Hz');
+ for(var s=R;s>=-R;s--){var d=document.createElement('i');d.dataset.s=s;d.style.top=((R-s)*PITCH+8)+'px';el.appendChild(d)}
+ var v=document.createElement('span');v.className='v';var n=document.createElement('span');n.className='l';n.textContent=f;w.appendChild(el);w.appendChild(v);w.appendChild(n);eq.appendChild(w);var c={el:el,v:v};cols.push(c);
+ function y2v(e){var r=el.getBoundingClientRect();return Math.max(-R,Math.min(R,Math.round(R-(e.clientY-r.top-8)/PITCH)))}
+ function set(x,commit){if(x!==vals[k]){vals[k]=x;draw(c,k);setPreset('Custom')}if(commit)msg()}
+ el.onpointerdown=function(e){el.setPointerCapture(e.pointerId);el.dataset.drag=1;set(y2v(e))};el.onpointermove=function(e){if(el.dataset.drag)set(y2v(e))};el.onpointerup=function(e){delete el.dataset.drag;set(y2v(e),true)};
+ el.onkeydown=function(e){var m={ArrowUp:1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];if(m){set(Math.max(-R,Math.min(R,vals[k]+m)),true);e.preventDefault()}};draw(c,k)});
+function msg(){document.getElementById('msg').textContent='Sent: '+vals.map(function(v){return(v>0?'+':'')+v}).join(' ')+' dB'}
+var g=document.getElementById('pr'),bs=[].slice.call(g.querySelectorAll('button')),pill=g.querySelector('.pill');
+function place(){var b=bs.filter(function(x){return x.getAttribute('aria-checked')==='true'})[0];pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+(b.offsetLeft-3)+'px)'}
+function setPreset(name){bs.forEach(function(x){var on=x.textContent===name;x.setAttribute('aria-checked',on);x.tabIndex=on?0:-1});place()}
+bs.forEach(function(b){b.onclick=function(){var n=b.textContent;setPreset(n);if(P[n]){tm.forEach(clearTimeout);tm=[];cols.forEach(function(c,k){tm.push(setTimeout(function(){vals[k]=P[n][k];draw(c,k)},k*40))});tm.push(setTimeout(msg,5*40))}}});
+pill.style.transition='none';place();requestAnimationFrame(function(){pill.style.transition=''});document.fonts&&document.fonts.ready.then(function(){pill.style.transition='none';place();requestAnimationFrame(function(){pill.style.transition=''})});
+</script></body></html>
