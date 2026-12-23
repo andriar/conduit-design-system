@@ -16,7 +16,7 @@ This repository is the source of truth. The plugins and the theme take their rul
 
 ## Components
 
-[BarGlyph](components/BarGlyph) · [BarIcons](components/BarIcons) · [Battery](components/Battery) · [Controls](components/Controls) · [DotNumeral](components/DotNumeral) · [EqColumns](components/EqColumns) · [Icons](components/Icons) · [Interaction](components/Interaction) · [LatencyChart](components/LatencyChart) · [ListRow](components/ListRow) · [Places](components/Places) · [Segmented](components/Segmented) · [Slider](components/Slider) · [Spark](components/Spark) · [StatusLED](components/StatusLED) · [Theme](components/Theme)
+[BarGlyph](components/BarGlyph) · [BarIcons](components/BarIcons) · [Battery](components/Battery) · [Controls](components/Controls) · [DotNumeral](components/DotNumeral) · [EqColumns](components/EqColumns) · [Icons](components/Icons) · [Interaction](components/Interaction) · [LatencyChart](components/LatencyChart) · [ListRow](components/ListRow) · [Places](components/Places) · [Segmented](components/Segmented) · [Slider](components/Slider) · [Spark](components/Spark) · [StatusLED](components/StatusLED) · [States](components/States) · [Theme](components/Theme)
 
 `components/Cover` is the cover page of the previews and has no spec.
 
