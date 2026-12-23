@@ -48,6 +48,7 @@ Drawn from a 5 × 7 dot font at the 8 px hero pitch (88 × 56 px for two digits)
 | DotNumeral | The one big number of a view, drawn in dots. |
 | LatencyChart | Latency history in the detail view: precise line, dotted texture, crosshair on hover. |
 | Spark | 72 × 24 line + end dot in a list row. |
+| EmptyState | Loading, empty and unreachable, in place of a list. |
 | StatusLED | State of one VPN: ok, off, waiting, fault. |
 | Switch | On/off. ON is filled `ink` with a `ground` knob; OFF is a soft `ink` tint (16 %) with an `ink` knob. No outline. |
 | Button | Pill, 36 px. Primary = solid `ink`; secondary = `ink` tint 10 % (hover 16 %, press 22 %). |
@@ -62,6 +63,10 @@ Drawn from a 5 × 7 dot font at the 8 px hero pitch (88 × 56 px for two digits)
 | Folder and file icons | 11 × 11 dots, `ink` on transparent. See Places. |
 | ListRow | A VPN: LED, name, subtitle, spark, switch. Tap the row for detail. |
 | BarGlyph | 9 × 11 dot shield outline in the bar: filled when connected, dim outline when idle, a red `!` inside on a fault. |
+
+## Loading, empty and unreachable
+
+A view with nothing to list says which of three things is true: **loading** (first read only, dashed ring turning), **empty** (what to do to get the first item) or **unreachable** (what to check, the tool's own message, "Try again"). Never claim empty before the first read finishes. A refresh the person asked for turns its icon in quarter steps and completes a full turn; background polling turns nothing. See the States card.
 
 ## Views
 
