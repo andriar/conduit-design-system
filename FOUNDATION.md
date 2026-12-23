@@ -55,7 +55,7 @@ Drawn from a 5 × 7 dot font at the 8 px hero pitch (88 × 56 px for two digits)
 | Field | Single-line input, radius 12, `ink` tint 7 % (hover 10 %, focus 12 %) with a 1 px `ink` ring only while focused. |
 | Stat card | Radius 16, `ink` tint 6 %, no border. |
 | Range capsule | Pill track `ink` 6 %; the selected pill is `ink` 20 %. |
-| Bar icon | `ConduitBarIcon`: 6 x 6 dots at a 2 px pitch (12 px), one pattern per state, lit dots only, always the bar foreground. Replaces icon-font glyphs in the bar. |
+| Bar icon | `ConduitBarIcon`: 14 x 14 square dots at a 1 px pitch (14 px), one pattern per state, lit dots only, always the bar foreground. Replaces icon-font glyphs in the bar. |
 | Slider | A value on a line of dots, one dot per step. Unipolar or bipolar (zero dot larger). Snaps in whole steps, one write on release. |
 | Equalizer columns | 5 to 10 dot columns, −10 to +10, drawn from the zero row. The curve reads at a glance. |
 | Segmented | One of 2 to 4 options on a track; the selected pill slides in 140 ms. Range, mode and preset pickers. |
@@ -73,15 +73,18 @@ A view with nothing to list says which of three things is true: **loading** (fir
 These rules apply to every view of every plugin. A view that needs an exception changes this section first.
 
 - **One width.** Every popup is `panel-width`, 432 px. A plugin does not pick its own.
-- **One outer padding.** Content starts 24 px from the popup edge, set once by the view's root. Rows, fields, buttons and labels add no inset of their own, so their edges line up with the header.
-- **Spacing is 6, 12, 18 or 24.** 6 inside a section, 12 between elements in a row, 18 between sections. No other gaps or margins.
-- **Cards and sections.** Rows and fields sit in a card (radius 12, `ink` tint 6 %, hairline between items). A card gets a short uppercase section label when the view has more than one.
+- **One outer padding.** 24 px, set on the panel. Views, rows, fields and buttons add no inset of their own, so their edges line up. A header's icon button is pulled out so its icon, not its hover circle, sits on that edge.
+- **Spacing is 6, 12, 18 or 24.** No other gaps or margins.
+- **No cards, no hairlines.** Space and short section labels separate groups. Only a hovered or selected row is filled, 12 px past the text on each side.
+- **One hero.** The thing that matters now sits on top, large: the live connection, the fault, or a plain sentence saying nothing is on, with one button. Two or more live items become compact blocks of equal weight.
+- **Long lists have no hero.** Put the count in the header and what needs attention first.
 - **One control per row.** A list row shows its switch. Other actions appear on the hovered or keyboard-selected row, and stay reachable from the keyboard.
-- **Forms.** Label left, value right, one field per 42 px row. Actions are one row of equal-width buttons. Delete is a quiet text action under them.
-- **Three text levels.** Title 15 bold, name 13, detail 11 in the muted colour.
+- **Forms.** Label left, field right, grouped under section labels. Actions share one row: delete as quiet text on the left, save buttons on the right.
+- **Type.** Words are set in a sans (Adwaita Sans). Addresses, ports and measurements stay in the bar's monospace.
+- **Dots** carry the identity where they are large enough to read as dots: numerals, the status light, sliders, chart texture. Button icons (16 x 16) and bar icons (14 x 14) are square 1 px dots.
 - **Height.** A view fits in `panel-max-height` (552 px). Only a list of the user's own items may scroll.
 
-**Review before merging a view:** left and right edges line up with the header; no spacing outside the scale; the width is `panel-width`; the screenshot in the repo shows the current look.
+**Review before merging a view:** left and right edges line up; no spacing outside the scale; the width is `panel-width`; every state (nothing, one, several, fault) has been looked at; the screenshot in the repo shows the current look. The plugin's `scripts/layout-check.sh` covers width and spacing.
 
 ## Views
 
