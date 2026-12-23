@@ -12,4 +12,4 @@ What a view shows when it has no content yet, or none to show, and how it says i
 
 ## Working
 
-A refresh or restart button the person pressed turns its icon in **quarter steps of 120 ms**, so the dots stay on the grid, and always completes a full turn, even when the answer is instant. Background polling turns nothing. A busy button ignores clicks and is not dimmed. With animations off the icon stays still.
+A refresh or restart button the person pressed turns its icon in **quarter steps of 120 ms**, so the dots stay on the grid, and always completes a full turn, even when the answer is instant. Background polling turns nothing. A busy button ignores clicks and is not dimmed. The action of an empty or unreachable view is reachable from the keyboard: Enter presses it, and it shows the 2 px focus ring once a movement key has been used. With animations off the icon stays still.

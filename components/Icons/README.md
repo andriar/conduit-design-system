@@ -1,4 +1,4 @@
-100 icons drawn on an 11 × 11 dot grid, the same dot language as the numerals and the status light.
+100 icons drawn on an 11 × 11 dot grid, the same dot language as the numerals and the status light. Buttons and row marks use a small 8 × 8 drawing at a 2 px pitch (16 px, `Glyphs.SMALL_ICONS` in the kit); at 22 px an icon outweighs the 13 px text beside it. The 11 × 11 drawing is for empty states, where the icon is the subject. Draw the small one when an icon is first used on a button; never scale the large one by a fraction.
 
 - Source of truth: `assets/Icons/icons.json`, `{ "grid": 11, "icons": { "<name>": ["#....", ...11 rows] } }`, `#` = lit dot. The widget ships the same table as `Icons.js` and draws it on a `Canvas`.
 - Sizes: 22 px (2 px pitch, dots 1.6 px), 33 px, 44 px. Never scale to a non-multiple: dots blur.
