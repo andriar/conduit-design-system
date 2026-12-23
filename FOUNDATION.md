@@ -10,7 +10,7 @@ It replaces the old Conduit rules (quiet, theme-native, one filled button) with 
 2. **Black, white, and one red.** `ink` on `ground`, `dim` for the rest. `signal` appears on exactly three things: the fault status light, the chart's lost-sample band and restart marks, and the single dot of a fault banner. Never on text, numbers, buttons or filled areas, so when red shows up the eye goes there. Never for "warning", "slow" or decoration.
 3. **State is never colour alone.** Every state also has its own shape: lit dot = ok, ring = off, dashed ring = waiting, dot with a halo = fault. Red text always has a red dot beside it.
 4. **One glance, one number.** A row shows at most one latency figure. A view leads with one big dot numeral (8 px pitch, 56 px high); everything else supports it.
-5. **Six is the unit.** Sizes, gaps and chart widths are multiples of `dot-pitch` (6 px). The popup is 64 dots wide, rows are 10 dots high.
+5. **Six is the unit.** Sizes, gaps and chart widths are multiples of `dot-pitch` (6 px). The popup is 72 dots wide, list rows are 8 dots high.
 6. **Two kinds of motion.** Dot content (numeral, status light, chart) changes in whole steps of `t-tick` (120 ms), like a display refreshing, never eased. UI geometry (rows, buttons, switch, views) uses short ease-out transitions, 80-180 ms, nothing over 300 ms. With Reduce Motion nothing animates. Details in *Motion and interaction*.
 7. **Surfaces, not outlines.** Controls are soft `ink` fills (7 to 24 %), never borders. The only ring is a 1 px `ink` ring on the field that has keyboard focus. One solid element per view: the primary pill button. A selected range is a stronger tint. Danger actions look like secondary ones, sit apart, and ask twice.
 
@@ -67,6 +67,21 @@ Drawn from a 5 × 7 dot font at the 8 px hero pitch (88 × 56 px for two digits)
 ## Loading, empty and unreachable
 
 A view with nothing to list says which of three things is true: **loading** (first read only, dashed ring turning), **empty** (what to do to get the first item) or **unreachable** (what to check, the tool's own message, "Try again"). Never claim empty before the first read finishes. A refresh the person asked for turns its icon in quarter steps and completes a full turn; background polling turns nothing. See the States card.
+
+## Layout
+
+These rules apply to every view of every plugin. A view that needs an exception changes this section first.
+
+- **One width.** Every popup is `panel-width`, 432 px. A plugin does not pick its own.
+- **One outer padding.** Content starts 24 px from the popup edge, set once by the view's root. Rows, fields, buttons and labels add no inset of their own, so their edges line up with the header.
+- **Spacing is 6, 12, 18 or 24.** 6 inside a section, 12 between elements in a row, 18 between sections. No other gaps or margins.
+- **Cards and sections.** Rows and fields sit in a card (radius 12, `ink` tint 6 %, hairline between items). A card gets a short uppercase section label when the view has more than one.
+- **One control per row.** A list row shows its switch. Other actions appear on the hovered or keyboard-selected row, and stay reachable from the keyboard.
+- **Forms.** Label left, value right, one field per 42 px row. Actions are one row of equal-width buttons. Delete is a quiet text action under them.
+- **Three text levels.** Title 15 bold, name 13, detail 11 in the muted colour.
+- **Height.** A view fits in `panel-max-height` (552 px). Only a list of the user's own items may scroll.
+
+**Review before merging a view:** left and right edges line up with the header; no spacing outside the scale; the width is `panel-width`; the screenshot in the repo shows the current look.
 
 ## Views
 
