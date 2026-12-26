@@ -1,22 +1,19 @@
-<!-- @dsCard group="Controls" height=210 subtitle="segmented control: one selected pill" -->
-<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"><style>
-:root{--g:var(--ground,#000);--i:var(--ink,#fff);--d:var(--dim,#8c8c8c)}
-body{margin:0;padding:20px;background:var(--g);color:var(--i);font-family:"Space Mono",ui-monospace,monospace;font-size:13px}
-.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
-.seg{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--i) 6%,transparent)}
-.seg button{position:relative;z-index:1;appearance:none;border:0;background:none;color:var(--d);font:700 11px "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;height:30px;padding:0 16px;border-radius:999px;cursor:pointer;transition:color 90ms}
-.seg button:hover{color:var(--i)}.seg button[aria-checked=true]{color:var(--i)}
-.seg button:focus-visible{outline:2px solid var(--i);outline-offset:2px}
-.seg .pill{position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;background:color-mix(in srgb,var(--i) 20%,transparent);transition:transform 140ms cubic-bezier(.215,.61,.355,1),width 140ms cubic-bezier(.215,.61,.355,1)}
-</style></head><body>
-<div class="l" style="margin-bottom:8px">Range</div>
-<div class="seg" role="radiogroup" aria-label="Range" id="r"><span class="pill"></span><button role="radio" aria-checked="false">15 min</button><button role="radio" aria-checked="true">1 h</button><button role="radio" aria-checked="false">24 h</button></div>
-<div class="l" style="margin:18px 0 8px">Noise control</div>
-<div class="seg" role="radiogroup" aria-label="Noise control" id="n"><span class="pill"></span><button role="radio" aria-checked="false">Off</button><button role="radio" aria-checked="true">Noise canceling</button><button role="radio" aria-checked="false">Ambient</button></div>
-<script>
-document.querySelectorAll('.seg').forEach(function(g){var bs=[].slice.call(g.querySelectorAll('button')),p=g.querySelector('.pill');
- function place(){var b=bs.filter(function(x){return x.getAttribute('aria-checked')==='true'})[0];p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+(b.offsetLeft-3)+'px)'}
- bs.forEach(function(b){b.tabIndex=b.getAttribute('aria-checked')==='true'?0:-1;b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1});place()};
-  b.onkeydown=function(e){var i=bs.indexOf(b),j={ArrowRight:i+1,ArrowLeft:i-1}[e.key];if(j!==undefined&&bs[j]){bs[j].focus();bs[j].click();e.preventDefault()}}});
- p.style.transition='none';place();requestAnimationFrame(function(){requestAnimationFrame(function(){p.style.transition=''})});document.fonts&&document.fonts.ready.then(function(){p.style.transition='none';place();requestAnimationFrame(function(){p.style.transition=''})})});
+<!-- @dsCard group="Controls" height=190 subtitle="One of 2 to 4, fills its surface" -->
+<!doctype html><html><head><meta charset="utf-8">
+<style>body{margin:0;padding:20px;background:var(--ground,#000);color:var(--ink,#fff);font:13px/16px "Adwaita Sans",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}.w{width:346px;display:flex;flex-direction:column;gap:6px}.g{border-radius:16px;background:var(--group,#1a1a1a);overflow:hidden}
+.r{position:relative;display:flex;align-items:center;gap:10px;min-height:36px;padding:0 13px}.r+.r{border-top:1px solid var(--line,#2b2b2b)}
+.r.two{min-height:49px}.f{min-height:40px}.t{font-size:14px;line-height:17px}.d{color:var(--dim,#a0a0a0)}.x{flex:1;min-width:0}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel::after{content:"";position:absolute;inset:0;border:2px solid var(--ink,#fff);border-radius:14px}
+.s{flex:none;width:36px;height:19px;border-radius:10px;background:var(--off,#383838);position:relative}.s{align-self:center}.s i{position:absolute;top:3px;left:4px;width:13px;height:13px;border-radius:7px;background:var(--ink,#fff)}
+.s.on{background:var(--ink,#fff)}.s.on i{left:19px;background:var(--ground,#000)}.b{height:39px;border-radius:20px;padding:0 19px;display:inline-flex;align-items:center;font-size:14px;background:#1a1a1a;background:color-mix(in srgb,var(--ink,#fff) 10%,var(--ground,#000))}.b.p{background:var(--ink,#fff);color:var(--ground,#000);font-weight:700}
+.h{display:flex;align-items:center;gap:10px;height:36px;padding:0 3px}.h b{font-size:18px;font-weight:600}.c{color:var(--dim,#a0a0a0);margin:12px 0 2px 3px}.pill{position:absolute;top:3px;left:0;height:33px;border-radius:17px;background:var(--pill,#4d4d4d);transition:transform .14s cubic-bezier(.33,1,.68,1),width .14s cubic-bezier(.33,1,.68,1)}
+.seg [role=radio]{position:relative;cursor:pointer;color:var(--dim,#a0a0a0);outline:0}.seg [role=radio]:hover,.seg [aria-checked=true]{color:var(--ink,#fff)}.seg [aria-checked=true]{font-weight:600}
+.seg [role=radio]::after{content:attr(data-l);font-weight:600;height:0;overflow:hidden;visibility:hidden}.seg [role=radio]{flex-direction:column}.seg:has(:focus-visible){outline:2px solid var(--ink,#fff);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pill{transition:none}}</style></head><body>
+<div class="w"><div class="g" style="padding:13px"><div role="radiogroup" class="seg" style="position:relative;display:flex;height:39px;padding:3px;border-radius:20px;background:var(--track,#262626)"><div role="radio" aria-checked="false" style="flex:1 1 auto;padding:0 13px;border-radius:17px;display:flex;align-items:center;justify-content:center;">15 min</div><div role="radio" aria-checked="true" style="flex:1 1 auto;padding:0 13px;border-radius:17px;display:flex;align-items:center;justify-content:center;">1 h</div><div role="radio" aria-checked="false" style="flex:1 1 auto;padding:0 13px;border-radius:17px;display:flex;align-items:center;justify-content:center;">24 h</div></div></div><div class="g" style="padding:13px"><div role="radiogroup" class="seg" style="position:relative;display:flex;height:39px;padding:3px;border-radius:20px;background:var(--track,#262626)"><div role="radio" aria-checked="false" style="flex:1 1 auto;padding:0 13px;border-radius:17px;display:flex;align-items:center;justify-content:center;">Noise canceling</div><div role="radio" aria-checked="true" style="flex:1 1 auto;padding:0 13px;border-radius:17px;display:flex;align-items:center;justify-content:center;">Ambient</div><div role="radio" aria-checked="false" style="flex:1 1 auto;padding:0 13px;border-radius:17px;display:flex;align-items:center;justify-content:center;">Off</div></div></div></div><script>
+document.querySelectorAll('.seg').forEach(function(g){var o=[].slice.call(g.children),p=document.createElement('div');p.className='pill';g.insertBefore(p,g.firstChild);
+ function pick(b){o.forEach(function(x){x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1});p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+b.offsetLeft+'px)'}
+ o.forEach(function(b,i){b.dataset.l=b.textContent;b.onclick=function(){pick(b)};b.onkeydown=function(e){var n=o[{ArrowRight:i+1,ArrowLeft:i-1}[e.key]];if(n){pick(n);n.focus();e.preventDefault()}}});
+ p.style.transition='none';pick(o.filter(function(x){return x.getAttribute('aria-checked')==='true'})[0]);p.offsetWidth;p.style.transition=''});
 </script></body></html>

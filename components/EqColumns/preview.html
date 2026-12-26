@@ -1,39 +1,26 @@
-<!-- @dsCard group="Controls" height=470 subtitle="equalizer: one dot column per band" -->
-<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"><style>
-:root{--g:var(--ground,#000);--i:var(--ink,#fff);--d:var(--dim,#8c8c8c)}
-body{margin:0;padding:20px;background:var(--g);color:var(--i);font-family:"Space Mono",ui-monospace,monospace;font-size:13px}
-.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
-.seg{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--i) 6%,transparent)}
-.seg button{position:relative;z-index:1;appearance:none;border:0;background:none;color:var(--d);font:700 11px "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;height:30px;padding:0 16px;border-radius:999px;cursor:pointer;transition:color 90ms}
-.seg button:hover{color:var(--i)}.seg button[aria-checked=true]{color:var(--i)}
-.seg button:focus-visible{outline:2px solid var(--i);outline-offset:2px}
-.seg .pill{position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;background:color-mix(in srgb,var(--i) 20%,transparent);transition:transform 140ms cubic-bezier(.215,.61,.355,1),width 140ms cubic-bezier(.215,.61,.355,1)}
-
-.eq{display:flex;gap:0;margin-top:14px;user-select:none}.c{width:52px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.col{position:relative;width:52px;height:216px;cursor:ns-resize;touch-action:none;outline:none}
-.col i{position:absolute;left:50%;border-radius:50%;background:var(--i);transform:translate(-50%,-50%)}
-.col:focus-visible{outline:2px solid var(--i);outline-offset:2px;border-radius:8px}
-.v{font-weight:700;height:18px}.v.z{font-weight:400;color:var(--d)}
-</style></head><body>
-<div class="seg" role="radiogroup" aria-label="Preset" id="pr"><span class="pill"></span><button role="radio" aria-checked="false">Flat</button><button role="radio" aria-checked="false">Bass</button><button role="radio" aria-checked="false">Vocal</button><button role="radio" aria-checked="true">Custom</button></div>
-<div class="eq" id="eq"></div>
-<div class="l" id="msg" style="margin-top:12px">Drag a column, or focus it and use ↑ ↓. One write per drag.</div>
-<script>
-var F=['400','1k','2.5k','6.3k','16k'],P={Flat:[0,0,0,0,0],Bass:[7,4,0,-1,-2],Vocal:[-3,0,4,3,-1]},vals=[3,1,-2,4,0],R=10,PITCH=10,cols=[],tm=[];
-var eq=document.getElementById('eq');
-function draw(c,k){var v=vals[k];[].slice.call(c.el.querySelectorAll('i')).forEach(function(d){var s=+d.dataset.s,bi=true,lit=v>=0?(s>=0&&s<=v):(s<=0&&s>=v),zero=s===0;var r=lit?3.6:(zero?2.6:1.7);d.style.width=d.style.height=2*r+'px';d.style.opacity=lit?1:(zero?.6:.3)});
- var t=c.v;t.textContent=(v>0?'+':v<0?'−':'')+Math.abs(v);t.className='v'+(v===0?' z':'');c.el.setAttribute('aria-valuenow',v)}
-F.forEach(function(f,k){var w=document.createElement('div');w.className='c';var el=document.createElement('div');el.className='col';el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-orientation','vertical');el.setAttribute('aria-valuemin',-R);el.setAttribute('aria-valuemax',R);el.setAttribute('aria-label',f+' Hz');
- for(var s=R;s>=-R;s--){var d=document.createElement('i');d.dataset.s=s;d.style.top=((R-s)*PITCH+8)+'px';el.appendChild(d)}
- var v=document.createElement('span');v.className='v';var n=document.createElement('span');n.className='l';n.textContent=f;w.appendChild(el);w.appendChild(v);w.appendChild(n);eq.appendChild(w);var c={el:el,v:v};cols.push(c);
- function y2v(e){var r=el.getBoundingClientRect();return Math.max(-R,Math.min(R,Math.round(R-(e.clientY-r.top-8)/PITCH)))}
- function set(x,commit){if(x!==vals[k]){vals[k]=x;draw(c,k);setPreset('Custom')}if(commit)msg()}
- el.onpointerdown=function(e){el.setPointerCapture(e.pointerId);el.dataset.drag=1;set(y2v(e))};el.onpointermove=function(e){if(el.dataset.drag)set(y2v(e))};el.onpointerup=function(e){delete el.dataset.drag;set(y2v(e),true)};
- el.onkeydown=function(e){var m={ArrowUp:1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];if(m){set(Math.max(-R,Math.min(R,vals[k]+m)),true);e.preventDefault()}};draw(c,k)});
-function msg(){document.getElementById('msg').textContent='Sent: '+vals.map(function(v){return(v>0?'+':'')+v}).join(' ')+' dB'}
-var g=document.getElementById('pr'),bs=[].slice.call(g.querySelectorAll('button')),pill=g.querySelector('.pill');
-function place(){var b=bs.filter(function(x){return x.getAttribute('aria-checked')==='true'})[0];pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+(b.offsetLeft-3)+'px)'}
-function setPreset(name){bs.forEach(function(x){var on=x.textContent===name;x.setAttribute('aria-checked',on);x.tabIndex=on?0:-1});place()}
-bs.forEach(function(b){b.onclick=function(){var n=b.textContent;setPreset(n);if(P[n]){tm.forEach(clearTimeout);tm=[];cols.forEach(function(c,k){tm.push(setTimeout(function(){vals[k]=P[n][k];draw(c,k)},k*40))});tm.push(setTimeout(msg,5*40))}}});
-pill.style.transition='none';place();requestAnimationFrame(function(){pill.style.transition=''});document.fonts&&document.fonts.ready.then(function(){pill.style.transition='none';place();requestAnimationFrame(function(){pill.style.transition=''})});
+<!-- @dsCard group="Controls" height=300 subtitle="The curve at a glance" -->
+<!doctype html><html><head><meta charset="utf-8">
+<style>body{margin:0;padding:20px;background:var(--ground,#000);color:var(--ink,#fff);font:13px/16px "Adwaita Sans",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}.w{width:346px;display:flex;flex-direction:column;gap:6px}.g{border-radius:16px;background:var(--group,#1a1a1a);overflow:hidden}
+.r{position:relative;display:flex;align-items:center;gap:10px;min-height:36px;padding:0 13px}.r+.r{border-top:1px solid var(--line,#2b2b2b)}
+.r.two{min-height:49px}.f{min-height:40px}.t{font-size:14px;line-height:17px}.d{color:var(--dim,#a0a0a0)}.x{flex:1;min-width:0}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel::after{content:"";position:absolute;inset:0;border:2px solid var(--ink,#fff);border-radius:14px}
+.s{flex:none;width:36px;height:19px;border-radius:10px;background:var(--off,#383838);position:relative}.s{align-self:center}.s i{position:absolute;top:3px;left:4px;width:13px;height:13px;border-radius:7px;background:var(--ink,#fff)}
+.s.on{background:var(--ink,#fff)}.s.on i{left:19px;background:var(--ground,#000)}.b{height:39px;border-radius:20px;padding:0 19px;display:inline-flex;align-items:center;font-size:14px;background:#1a1a1a;background:color-mix(in srgb,var(--ink,#fff) 10%,var(--ground,#000))}.b.p{background:var(--ink,#fff);color:var(--ground,#000);font-weight:700}
+.h{display:flex;align-items:center;gap:10px;height:36px;padding:0 3px}.h b{font-size:18px;font-weight:600}.c{color:var(--dim,#a0a0a0);margin:12px 0 2px 3px}select{border:0;background:var(--group,#1a1a1a);color:inherit;font-family:inherit;text-align:right}#eq g{outline:0;cursor:ns-resize}#eq g:focus-visible .ring{stroke:var(--ink,#fff)}</style></head><body>
+<div class="w"><div class="g"><div class="r f"><div class="x t">Equalizer</div><select id="pr" class="t" aria-label="Preset"><option>Custom<option>Flat<option>Bass<option>Vocal<option>Bright<option>Excited</select></div><svg id="eq" role="group" aria-label="Equalizer" width="346" height="196" font-size="13" style="touch-action:none;display:block"></svg></div><div class="c" id="msg">Drag a column, or focus it and use ↑ ↓. One write per drag.</div></div><script>
+var B=['Bass','400 Hz','1 kHz','2.5 kHz','6.3 kHz','16 kHz'],P={Flat:[0,0,0,0,0,0],Bass:[7,4,0,0,0,0],Vocal:[-3,0,2,4,2,-1],Bright:[0,0,0,2,4,6],Excited:[3,1,0,-2,4,6]},V=[3,1,0,-2,4,6],eq=document.getElementById('eq'),pr=document.getElementById('pr'),C=[];
+function n(t,a,p){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function f(v){return(v>0?'+':v<0?'−':'')+Math.abs(v)}
+function draw(k){var v=V[k],c=C[k];c.t.textContent=f(v);c.t.setAttribute('fill',v?'var(--ink,#fff)':'var(--dim,#a0a0a0)');c.g.setAttribute('aria-valuenow',v);
+ c.d.forEach(function(d,i){var s=10-i,lit=v>=0?s>=0&&s<=v:s<=0&&s>=v;d.setAttribute('r',s===v?4.9:lit?2.2:1.6);d.setAttribute('fill-opacity',lit?1:s===0?.6:.3)})}
+function sent(){document.getElementById('msg').textContent='Sent: '+V.map(f).join(' ')+' dB'}
+B.forEach(function(b,k){var x=28.8+57.6*k,g=n('g',{tabindex:0,role:'slider','aria-orientation':'vertical','aria-valuemin':-10,'aria-valuemax':10,'aria-label':b},eq),c={g:g,d:[]},on=false;C.push(c);
+ n('rect',{class:'ring',x:x-24,y:24,width:48,height:151,rx:8,fill:'transparent','stroke-width':2},g);c.t=n('text',{x:x,y:14,'text-anchor':'middle'},g);
+ for(var i=0;i<21;i++)c.d.push(n('circle',{cx:x,cy:34.7+i*6.5,fill:'var(--ink,#fff)'},g));n('text',{x:x,y:186,'text-anchor':'middle',fill:'var(--dim,#a0a0a0)'},g).textContent=b;
+ function set(v){v=Math.max(-10,Math.min(10,v));if(v!==V[k]){V[k]=v;pr.value='Custom';draw(k)}}
+ function at(e){set(Math.round(10-(e.clientY-eq.getBoundingClientRect().top-34.7)/6.5))}
+ g.onpointerdown=function(e){g.setPointerCapture(e.pointerId);on=true;at(e)};g.onpointermove=function(e){if(on)at(e)};g.onpointerup=function(e){on=false;at(e);sent()};
+ g.onkeydown=function(e){var m={ArrowUp:1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];if(m){set(V[k]+m);sent();e.preventDefault()}};draw(k)});
+pr.onchange=function(){var p=P[pr.value];if(p){p.forEach(function(v,k){setTimeout(function(){V[k]=v;draw(k)},k*40)});setTimeout(sent,240)}};
 </script></body></html>
